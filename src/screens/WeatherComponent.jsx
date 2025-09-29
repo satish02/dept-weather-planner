@@ -6,7 +6,6 @@ import ActivitiesComponent from "./ActivitiesComponent";
 import Forecast from "./Forecast";
 import ActivityModal from "../components/ActivityModal";
 
-
 const WeatherComponent = () => {
   const {
     activities,
@@ -46,28 +45,14 @@ const WeatherComponent = () => {
             )}
           </div>
         </div>
-
-        <div className="p-8 flex flex-col md:flex-row items-center justify-between bg-gray-50">
-          <p className="mb-4 md:mb-0">Want to get a daily forecast?</p>
-          <div className="flex space-x-2">
-            <input
-              type="email"
-              placeholder="Enter your e-mail address"
-              className="border p-2 rounded w-64"
-            />
-            <button className="bg-black text-white px-4 py-2 rounded">
-              Submit
-            </button>
-          </div>
-        </div>
       </div>
 
-      {activityDetail?.length > 0 &&
+      {activityDetail?.length > 0 && (
         <ActivityModal
           activity={activityDetail[0]}
           onClose={() => setActivityDetail(null)}
         />
-      }
+      )}
     </>
   );
 };
